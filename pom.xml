@@ -64,7 +64,7 @@
     </repositories>
 
     <properties>
-        <awaitility.version>4.3.0</awaitility.version>
+        <awaitility.version>4.4.0</awaitility.version>
         <datafaker.version>2.7.0</datafaker.version>
         <jackson.version>2.23.0</jackson.version>
         <jackson-annotations.version>2.23</jackson-annotations.version>
