@@ -291,7 +291,7 @@ You have three options to use HTTPS/TLS secured communication with your Keycloak
 
 ### Built-in TLS Keystore
 
-This Keycloak Testcontainer comes with built-in TLS certificate (`tls.crt`), key (`tls.key`) and Java KeyStore (`tls.jks`) files, located in the `resources` folder.
+This Keycloak Testcontainer comes with built-in TLS certificate (`tls.crt`), key (`tls.key`) and PKCS12 keystore (`tls.p12`) files, located in the `resources` folder.
 You can use this configuration by only configuring your testcontainer like this:
 
 ```java
@@ -299,7 +299,8 @@ You can use this configuration by only configuring your testcontainer like this:
 KeycloakContainer keycloak = new KeycloakContainer("kcImageName:tag").useTls();
 ```
 
-The password for the provided Java KeyStore file is `changeit`.
+The password for the provided keystore file is `changeit`.
+The same certificate is also still available as Java KeyStore (`tls.jks`, same password), but only for backward compatibility, as the JKS format is outdated.
 See also [`KeycloakContainerHttpsTest.shouldStartKeycloakWithProvidedTlsKeystore`](./src/test/java/dasniko/testcontainers/keycloak/KeycloakContainerHttpsTest.java#L39).
 
 The method `getAuthServerUrl()` will then return the HTTPS url.

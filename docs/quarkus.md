@@ -304,7 +304,7 @@ public Map<String, String> start() {
 }
 ```
 
-> **Note:** `quarkus.tls.trust-all=true` is acceptable in isolated test environments. For stricter setups, configure a custom truststore pointing to the `tls.jks` bundled with the Keycloak Testcontainer JAR (`/tls.jks` on the classpath, password: `changeit`).
+> **Note:** `quarkus.tls.trust-all=true` is acceptable in isolated test environments. For stricter setups, configure a custom truststore pointing to the `tls.p12` bundled with the Keycloak Testcontainer JAR (`/tls.p12` on the classpath, password: `changeit`).
 
 ## Realm configuration tips
 

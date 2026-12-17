@@ -46,7 +46,7 @@ public class KeycloakContainerHttpsTest {
     public void shouldStartKeycloakWithProvidedTlsKeystore() {
         try (KeycloakContainer keycloak = new KeycloakContainer(KC_IMAGE).useTls()) {
             keycloak.start();
-            checkTls(keycloak, "tls.jks", "changeit");
+            checkTls(keycloak, "tls.p12", "changeit");
         }
     }
 
@@ -159,6 +159,14 @@ public class KeycloakContainerHttpsTest {
         try (KeycloakContainer keycloak = new KeycloakContainer(KC_IMAGE).useTlsKeystore("keycloak.jks", "keycloak")) {
             keycloak.start();
             checkAdminClient(keycloak);
+        }
+    }
+
+    @Test
+    public void shouldStartKeycloakWithProvidedLegacyJksKeystore() {
+        try (KeycloakContainer keycloak = new KeycloakContainer(KC_IMAGE).useTlsKeystore("tls.jks", "changeit")) {
+            keycloak.start();
+            checkTls(keycloak, "tls.jks", "changeit");
         }
     }
 

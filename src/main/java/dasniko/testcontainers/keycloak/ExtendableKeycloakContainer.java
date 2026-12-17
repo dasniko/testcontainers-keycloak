@@ -451,8 +451,8 @@ public abstract class ExtendableKeycloakContainer<SELF extends ExtendableKeycloa
     }
 
     public SELF useTls() {
-        // server.keystore is provided with this testcontainer
-        return useTlsKeystore("tls.jks", "changeit");
+        // tls.p12 is provided with this testcontainer
+        return useTlsKeystore("tls.p12", "changeit");
     }
 
     public SELF useTls(String tlsCertificateFilename, String tlsCertificateKeyFilename) {

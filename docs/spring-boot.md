@@ -266,12 +266,12 @@ static void keycloakProperties(DynamicPropertyRegistry registry) {
 
     // Trust the built-in self-signed certificate
     registry.add("spring.ssl.bundle.jks.keycloak.truststore.location",
-        () -> "classpath:tls.jks");
+        () -> "classpath:tls.p12");
     registry.add("spring.ssl.bundle.jks.keycloak.truststore.password", () -> "changeit");
 }
 ```
 
-The built-in `tls.jks` truststore (password: `changeit`) is available from the Keycloak Testcontainer JAR on the classpath.
+The built-in `tls.p12` truststore (password: `changeit`) is available from the Keycloak Testcontainer JAR on the classpath.
 
 ## Spring Boot 4.x specifics
 
