@@ -1,9 +1,10 @@
 package dasniko.testcontainers.keycloak;
 
 import io.restassured.RestAssured;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.images.builder.ImageFromDockerfile;
 
 import java.nio.file.Paths;
@@ -19,21 +20,31 @@ public class KeycloakContainerOptimizedTest {
 
     public static final String UPDATING_THE_CONFIGURATION = "Updating the configuration and installing your custom providers, if any. Please wait.";
     private static final String TEMPORARY_KEYCLOAK_IMAGE = "localhost/temporary-testcontainer-keycloak-image:latest";
+
+    private static String imageName;
+
     private KeycloakContainer keycloakContainer;
+
+    // build the image only once, as concurrent builds with the same tag interfere with each other
+    @BeforeAll
+    static void buildImage() {
+        imageName = new ImageFromDockerfile(TEMPORARY_KEYCLOAK_IMAGE, true)
+            .withDockerfile(Paths.get("src/test/resources/Dockerfile"))
+            .withTarget("builder")
+            .get();
+    }
 
     @BeforeEach
     void setUp() {
-        try (GenericContainer<?> container = new GenericContainer<>(
-            new ImageFromDockerfile(TEMPORARY_KEYCLOAK_IMAGE, true)
-                .withDockerfile(Paths.get("src/test/resources/Dockerfile"))
-                .withTarget("builder"))) {
-            try (KeycloakContainer keycloak = new KeycloakContainer(container.getDockerImageName())
-                .useTls()
-                .withEnv("KC_HOSTNAME_STRICT", "false")
-                .withOptimizedFlag()) {
-                keycloakContainer = keycloak;
-            }
-        }
+        keycloakContainer = new KeycloakContainer(imageName)
+            .useTls()
+            .withEnv("KC_HOSTNAME_STRICT", "false")
+            .withOptimizedFlag();
+    }
+
+    @AfterEach
+    void tearDown() {
+        keycloakContainer.stop();
     }
 
     @Test
