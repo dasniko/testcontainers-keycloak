@@ -28,7 +28,20 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-          cache: 'maven'
+      - name: Determine cache week
+        id: cache-week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      # not using the cache of setup-java, as it can't fall back to older caches when the pom.xml changes
+      - name: Cache Maven repository
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper/dists
+          key: maven-${{ runner.os }}-${{ hashFiles('pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}-${{ steps.cache-week.outputs.week }}
+          restore-keys: |
+            maven-${{ runner.os }}-${{ hashFiles('pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}-
+            maven-${{ runner.os }}-
       - name: Determine Keycloak version
         id: kc-version
         run: |
@@ -54,7 +67,20 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-          cache: 'maven'
+      - name: Determine cache week
+        id: cache-week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      # not using the cache of setup-java, as it can't fall back to older caches when the pom.xml changes
+      - name: Cache Maven repository
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper/dists
+          key: maven-${{ runner.os }}-${{ hashFiles('pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}-${{ steps.cache-week.outputs.week }}
+          restore-keys: |
+            maven-${{ runner.os }}-${{ hashFiles('pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}-
+            maven-${{ runner.os }}-
       - name: Deploy snapshot to Maven Central
         run: ./mvnw -B -s .github/maven-settings.xml clean deploy -DskipTests=true
         env:
