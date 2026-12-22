@@ -258,6 +258,8 @@ KeycloakContainer keycloak = new KeycloakContainer("kcImageName:tag")
     .withContextPath("/auth");
 ```
 
+A missing leading slash is added and trailing slashes are removed, so `getAuthServerUrl()` never ends with a slash.
+
 ### Management Port
 
 Starting from Keycloak version 25.0.0, Keycloak will propagate `/health` and `/metrics` on "Management Port", see [Configuring the Management Interface](https://www.keycloak.org/server/management-interface) and [Migration Guide](https://www.keycloak.org/docs/latest/upgrading/index.html#management-port-for-metrics-and-health-endpoints)

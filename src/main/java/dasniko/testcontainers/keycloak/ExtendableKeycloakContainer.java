@@ -412,8 +412,16 @@ public abstract class ExtendableKeycloakContainer<SELF extends ExtendableKeycloa
         return self();
     }
 
+    /**
+     * Set the context path (<code>KC_HTTP_RELATIVE_PATH</code>) under which Keycloak is served.
+     * The path is normalized to have a leading, but no trailing slash. The root path <code>/</code> becomes an empty string.
+     *
+     * @param contextPath the context path, e.g. <code>/auth</code>
+     * @return this container
+     */
     public SELF withContextPath(String contextPath) {
-        this.contextPath = contextPath;
+        String path = contextPath.replaceAll("/+$", "");
+        this.contextPath = path.isEmpty() || path.startsWith("/") ? path : "/" + path;
         return self();
     }
 

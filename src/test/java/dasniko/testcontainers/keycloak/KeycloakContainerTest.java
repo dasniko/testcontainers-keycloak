@@ -5,6 +5,7 @@ import jakarta.ws.rs.BadRequestException;
 import org.awaitility.Awaitility;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.keycloak.admin.client.Keycloak;
 import org.keycloak.representations.info.ServerInfoRepresentation;
@@ -154,6 +155,27 @@ public class KeycloakContainerTest {
 
             getWellKnownOpenidConfigurationResponse(authServerUrl);
             checkKeycloakContainerInternals(keycloak);
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/", "/auth/"})
+    public void shouldRunOnContextPathWithTrailingSlash(final String contextPath) {
+        try (KeycloakContainer keycloak = new KeycloakContainer(KC_IMAGE).withContextPath(contextPath)) {
+            keycloak.start();
+
+            getWellKnownOpenidConfigurationResponse(keycloak.getAuthServerUrl());
+            given().when().get(keycloak.getMgmtServerUrl() + "/health/ready")
+                .then().statusCode(200);
+            checkKeycloakContainerInternals(keycloak);
+        }
+    }
+
+    @ParameterizedTest
+    @CsvSource({"'',''", "/,''", "/auth,/auth", "/auth/,/auth", "auth,/auth", "/foo/bar/,/foo/bar"})
+    public void shouldNormalizeContextPath(final String contextPath, final String expected) {
+        try (KeycloakContainer keycloak = new KeycloakContainer(KC_IMAGE).withContextPath(contextPath)) {
+            assertThat(keycloak.getContextPath(), equalTo(expected));
         }
     }
 
